@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rifat Muhammad Hikam — Portfolio</title>
+    
+    <!-- Fonts: Quicksand for Headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandBg: '#F9F9F9',
+                        brandHeading: '#111111',
+                        brandBody: '#4A4A4A',
+                        brandAccent: '#222222'
+                    },
+                    fontFamily: {
+                        sans: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+                        quicksand: ['Quicksand', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #F9F9F9;
+            color: #4A4A4A;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Typography Spacing */
+        .heading-kerning {
+            letter-spacing: 0.08em;
+        }
+
+        /* Glassmorphism custom UI elements */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(34, 34, 34, 0.08);
+        }
+
+        /* Technical grid background pattern */
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(34, 34, 34, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(34, 34, 34, 0.02) 1px, transparent 1px);
+        }
+
+        /* Horizontal Laser Scanner Animation (Project Showcase 1) */
+        @keyframes scan-horizontal {
+            0% { left: 0%; opacity: 0.4; }
+            50% { left: 100%; opacity: 1; }
+            100% { left: 0%; opacity: 0.4; }
+        }
+        .animate-scan-h {
+            animation: scan-horizontal 6s ease-in-out infinite;
+        }
+
+        /* Process Flow Animation (Project Showcase 2) */
+        @keyframes pulse-flow {
+            0% { stroke-dashoffset: 24; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .flow-line {
+            stroke-dasharray: 8 6;
+            animation: pulse-flow 2.5s linear infinite;
+        }
+
+        /* Workstation Component Movement - Track 1 (Straight) */
+        @keyframes conveyor-straight {
+            0% { transform: translate(0, 0); opacity: 0; }
+            5% { opacity: 1; }
+            90% { transform: translate(274px, 0); opacity: 1; }
+            100% { transform: translate(274px, 0); opacity: 0; }
+        }
+
+        /* Workstation Component Movement - Track 2 (Diverge) */
+        @keyframes conveyor-diverge {
+            0% { transform: translate(0, 0); opacity: 0; }
+            5% { opacity: 1; }
+            25% { transform: translate(64px, 0); }
+            60% { transform: translate(64px, 90px); }
+            95% { transform: translate(304px, 90px); opacity: 1; }
+            100% { transform: translate(304px, 90px); opacity: 0; }
+        }
+
+        .shuttling-box-1 {
+            animation: conveyor-straight 6s linear infinite;
+        }
+        .shuttling-box-2 {
+            animation: conveyor-diverge 6s linear infinite;
+            animation-delay: 3s;
+        }
+
+        /* Printable area customization */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printableCvArea, #printableCvArea * {
+                visibility: visible;
+            }
+            #printableCvArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                color: black;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brandAccent selection:text-white">
+
+    <!-- TECHNICAL GRID OVERLAY -->
+    <div class="fixed inset-0 grid-bg pointer-events-none z-0"></div>
+
+    <!-- MAIN HEADER & NAVIGATION -->
+    <header class="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-12 py-6 flex items-center justify-between border-b border-neutral-200/50">
+        <div class="flex items-center space-x-3">
+            <span class="font-quicksand font-bold text-xl tracking-widest text-brandHeading">R.M.H</span>
+            <span class="h-4 w-[1px] bg-neutral-300"></span>
+            <span class="font-sans text-xs uppercase tracking-widest text-neutral-400 font-semibold">Industrial Eng.</span>
+        </div>
+        
+        <nav class="hidden md:flex items-center space-x-6 text-xs uppercase tracking-widest font-semibold text-brandBody">
+            <a href="#about" class="hover:text-brandHeading transition-colors duration-200">01 / Credentials</a>
+            <a href="#competencies" class="hover:text-brandHeading transition-colors duration-200">02 / Competencies</a>
+            <a href="#projects" class="hover:text-brandHeading transition-colors duration-200">03 / Projects</a>
+            <a href="#timeline" class="hover:text-brandHeading transition-colors duration-200">04 / Experience</a>
+            <a href="#overview" onclick="openCvModal(); return false;" class="hover:text-brandHeading transition-colors duration-200">05 / Full CV</a>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+            <a href="mailto:rifatmhikam1@gmail.com" class="text-xs uppercase tracking-widest font-bold border-[1px] border-brandAccent px-4 py-2 hover:bg-brandAccent hover:text-white transition-all duration-300 rounded">
+                Contact Direct
+            </a>
+        </div>
+    </header>
+
+    <!-- CONTENT WRAPPER -->
+    <main class="relative z-10 flex-grow w-full max-w-7xl mx-auto px-6 md:px-12 py-12 lg:py-20 space-y-24 lg:space-y-36">
+        
+        <!-- HERO SECTION (Typography-focused minimal layout with luxurious whitespace) -->
+        <section id="hero" class="flex items-center w-full min-h-[50vh]">
+            <div class="max-w-4xl flex flex-col justify-center space-y-8">
+                <div class="space-y-4">
+                    <h1 class="font-quicksand font-light text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-brandHeading leading-tight heading-kerning">
+                        RIFAT MUHAMMAD <span class="font-bold">HIKAM</span>
+                    </h1>
+                    <p class="font-quicksand font-medium text-lg md:text-2xl text-brandHeading border-l-2 border-brandAccent pl-4 py-1">
+                        Industrial Engineering | Product Design & Reverse Engineering Specialist
+                    </p>
+                </div>
+
+                <p class="font-sans text-base md:text-xl text-brandBody leading-relaxed">
+                    Transforming physical components into precise digital assets through systematic reverse engineering and parametric CAD modeling. Experienced in translating complex machinery into production-ready technical designs with high dimensional accuracy.
+                </p>
+
+                <!-- CALL TO ACTION BUTTONS -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
+                    <!-- CTA 1: View CV Modal -->
+                    <button onclick="openCvModal()" class="flex items-center justify-center space-x-3 bg-brandAccent text-white px-8 py-4 rounded font-sans text-sm uppercase tracking-widest font-bold hover:bg-neutral-800 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        <span>View & Export Full CV</span>
+                    </button>
+                </div>
+
+                <!-- QUICK TRUST SIGNALS / METRICS -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-neutral-200/80 max-w-lg">
+                    <div>
+                        <span class="block font-quicksand text-3xl font-bold text-brandHeading">3.60</span>
+                        <span class="block text-[10px] uppercase tracking-wider text-neutral-400 font-bold mt-1">GPA Telkom Univ</span>
+                    </div>
+                    <div>
+                        <span class="block font-quicksand text-3xl font-bold text-brandHeading">300+</span>
+                        <span class="block text-[10px] uppercase tracking-wider text-neutral-400 font-bold mt-1">Students Managed</span>
+                    </div>
+                    <div>
+                        <span class="block font-quicksand text-3xl font-bold text-brandHeading">60%</span>
+                        <span class="block text-[10px] uppercase tracking-wider text-neutral-400 font-bold mt-1">Asset Conversion</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT & CREDENTIALS SECTION -->
+        <section id="about" class="pt-16 border-t border-neutral-200/60 scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <!-- LEFT COLUMN: Biography Narrative -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="space-y-2">
+                        <span class="block text-xs uppercase tracking-widest font-bold text-neutral-400 font-quicksand">01 / OVERVIEW & BIO</span>
+                        <h2 class="font-quicksand font-light text-3xl md:text-4xl text-brandHeading leading-tight">
+                            Engineering <br><span class="font-bold">Background</span>
+                        </h2>
+                    </div>
+                    
+                    <p class="font-sans text-base text-brandBody leading-relaxed text-justify">
+                        An analytical Industrial Engineering professional from Telkom University specializing in technical design precision and product development. Proven track record in executing end-to-end reverse engineering workflows, conducting root cause analysis, and utilizing advanced CAD tools to enhance process performance and technical clarity.
+                    </p>
+                    
+                    <div class="p-6 bg-neutral-100 rounded-2xl border border-neutral-200/50 space-y-4">
+                        <div class="flex items-center space-x-3 text-brandHeading">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-neutral-800"></i>
+                            <span class="font-quicksand font-bold text-sm uppercase tracking-wider">Credentials Policy</span>
+                        </div>
+                        <p class="text-xs text-neutral-500 leading-relaxed">
+                            No speculative metrics or arbitrary skill sliders are used. All competencies listed are backed by verified professional certification documents, which can be viewed directly via the credentials panel.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Verified Credentials List -->
+                <div class="lg:col-span-7 space-y-6">
+                    <h3 class="font-quicksand font-bold text-xs uppercase tracking-widest text-neutral-400">Verified Credentials List</h3>
+                    
+                    <div class="space-y-4">
+                        
+                        <!-- Certificate 1 -->
+                        <div class="bg-white p-5 rounded-2xl border border-neutral-200/60 hover:border-brandAccent transition-all duration-300 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="p-3 bg-neutral-100 rounded-xl text-brandHeading mt-0.5">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-quicksand font-bold text-brandHeading text-sm">3D Modeling Training Certificate</h4>
+                                    <p class="text-xs text-neutral-500 mt-1">Certified Technical Design Proficiency (2026)</p>
+                                    <p class="text-[10px] font-mono text-neutral-400 mt-0.5">Issued by BBPVP Bandung | Ministry of Manpower RI</p>
+                                </div>
+                            </div>
+                            <button onclick="viewCredential(event, 'cad_modeling')" class="inline-flex items-center space-x-1 text-xs font-mono text-brandHeading border-b border-brandHeading pb-0.5 hover:text-cyan-600 hover:border-cyan-600 transition-colors shrink-0">
+                                <span>[View Credential]</span>
+                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+
+                        <!-- Certificate 2 -->
+                        <div class="bg-white p-5 rounded-2xl border border-neutral-200/60 hover:border-brandAccent transition-all duration-300 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="p-3 bg-neutral-100 rounded-xl text-brandHeading mt-0.5">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-quicksand font-bold text-brandHeading text-sm">AI-Powered Career Preparation & Optimization Certificate</h4>
+                                    <p class="text-xs text-neutral-500 mt-1">Gemini AI Implementation (2026)</p>
+                                    <p class="text-[10px] font-mono text-neutral-400 mt-0.5">Issued by Hacktiv8 Indonesia | AI Opportunity Fund</p>
+                                </div>
+                            </div>
+                            <button onclick="viewCredential(event, 'ai_readiness')" class="inline-flex items-center space-x-1 text-xs font-mono text-brandHeading border-b border-brandHeading pb-0.5 hover:text-cyan-600 hover:border-cyan-600 transition-colors shrink-0">
+                                <span>[View Credential]</span>
+                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+
+                        <!-- Certificate 3 -->
+                        <div class="bg-white p-5 rounded-2xl border border-neutral-200/60 hover:border-brandAccent transition-all duration-300 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="p-3 bg-neutral-100 rounded-xl text-brandHeading mt-0.5">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-quicksand font-bold text-brandHeading text-sm">Introduction to Digital Marketing Certificate</h4>
+                                    <p class="text-xs text-neutral-500 mt-1">Data-Driven Market Research (2026)</p>
+                                    <p class="text-[10px] font-mono text-neutral-400 mt-0.5">Issued by RevoU | PT Revolusi Cita Edukasi</p>
+                                </div>
+                            </div>
+                            <button onclick="viewCredential(event, 'digital_marketing')" class="inline-flex items-center space-x-1 text-xs font-mono text-brandHeading border-b border-brandHeading pb-0.5 hover:text-cyan-600 hover:border-cyan-600 transition-colors shrink-0">
+                                <span>[View Credential]</span>
+                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CORE COMPETENCIES GRID -->
+        <section id="competencies" class="pt-16 border-t border-neutral-200/60 scroll-mt-24">
+            <div class="space-y-12">
+                
+                <!-- Header Kompetensi -->
+                <div class="space-y-2 max-w-2xl">
+                    <span class="block text-xs uppercase tracking-widest font-bold text-neutral-400 font-quicksand">02 / STRUCTURAL CAPABILITIES</span>
+                    <h2 class="font-quicksand font-light text-3xl md:text-4xl text-brandHeading">
+                        Core <span class="font-bold">Competencies</span>
+                    </h2>
+                    <p class="text-sm text-neutral-500 leading-relaxed">
+                        An objective evaluation of integrated operational and technical expertise within the industrial engineering domain.
+                    </p>
+                </div>
+
+                <!-- Grid 2x2 Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                    
+                    <!-- Kompetensi 1 -->
+                    <div class="bg-white p-8 rounded-3xl border border-neutral-200/60 hover:border-brandAccent transition-all duration-300 space-y-4">
+                        <div class="p-3 bg-neutral-100 rounded-xl text-brandHeading w-fit">
+                            <i data-lucide="drafting-compass" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-quicksand font-bold text-lg text-brandHeading">Product Design & CAD Modeling</h3>
+                        <p class="font-sans text-sm text-brandBody leading-relaxed">
+                            Developing structured, parametric 3D mechanical models and comprehensive technical drawings using Autodesk Inventor.
+                        </p>
+                    </div>
+
+                    <!-- Kompetensi 2 -->
+                    <div class="bg-white p-8 rounded-3xl border border-neutral-200/60 hover:border-brandAccent transition-all duration-300 space-y-4">
+                        <div class="p-3 bg-neutral-100 rounded-xl text-brandHeading w-fit">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-quicksand font-bold text-lg text-brandHeading">Reverse Engineering Workflow</h3>
+                        <p class="font-sans text-sm text-brandBody leading-relaxed">
+                            Executing dimensional analysis and processing geometry data to optimize mechanical components for better operational efficiency.
+                        </p>
+                    </div>
+
+                    <!-- Kompetensi 3 -->
+                    <div class="bg-white p-8 rounded-3xl border border-neutral-200/60 hover:border-brandAccent transition-all duration-300 space-y-4">
+                        <div class="p-3 bg-neutral-100 rounded-xl text-brandHeading w-fit">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-quicksand font-bold text-lg text-brandHeading">System Simulation & Optimization</h3>
+                        <p class="font-sans text-sm text-brandBody leading-relaxed">
+                            Designing and simulating production layouts using FlexSim to analyze workflow constraints and structural feasibility.
+                        </p>
+                    </div>
+
+                    <!-- Kompetensi 4 -->
+                    <div class="bg-white p-8 rounded-3xl border border-neutral-200/60 hover:border-brandAccent transition-all duration-300 space-y-4">
+                        <div class="p-3 bg-neutral-100 rounded-xl text-brandHeading w-fit">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-quicksand font-bold text-lg text-brandHeading">Quality & User-Centric Design</h3>
+                        <p class="font-sans text-sm text-brandBody leading-relaxed">
+                            Integrating Quality Function Deployment (QFD) and Voice of Customer (VoC) methodologies to construct functional prototypes.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PORTFOLIO / PROJECTS SHOWCASE -->
+        <section id="projects" class="pt-16 border-t border-neutral-200/60 scroll-mt-24">
+            <div class="space-y-16">
+                
+                <!-- Header Portfolio -->
+                <div class="space-y-2">
+                    <span class="block text-xs uppercase tracking-widest font-bold text-neutral-400 font-quicksand">03 / SHOWCASE ARCHITECTURE</span>
+                    <h2 class="font-quicksand font-light text-3xl md:text-4xl text-brandHeading">
+                        Selected <span class="font-bold">Technical Projects</span>
+                    </h2>
+                    <p class="text-sm text-neutral-500 leading-relaxed max-w-xl">
+                        A functional, visual-heavy representation of systems design and product engineering, executed with zero external asset dependencies.
+                    </p>
+                </div>
+
+                <!-- Showcase cards list -->
+                <div class="space-y-16 lg:space-y-24">
+
+                    <!-- PROJECT 1: Screw Extruder Reverse Engineering -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        <div class="lg:col-span-6 space-y-6">
+                            <div class="space-y-3">
+                                <span class="text-xs font-mono text-cyan-600 bg-cyan-50 px-2.5 py-1 rounded">THESIS PROJECT</span>
+                                <h3 class="font-quicksand font-bold text-2xl text-brandHeading">Screw Extruder Component Reverse Engineering</h3>
+                            </div>
+                            <p class="font-sans text-sm text-brandBody leading-relaxed">
+                                Executed a full reverse engineering workflow on a screw extruder component to improve material flow efficiency. Utilized Autodesk Inventor for parametric modeling, dimensional analysis, and precise technical drawing generation compliant with ISO standards.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="text-[11px] font-mono bg-neutral-100 text-brandBody px-3 py-1 rounded border border-neutral-200/50">#AutodeskInventor</span>
+                                <span class="text-[11px] font-mono bg-neutral-100 text-brandBody px-3 py-1 rounded border border-neutral-200/50">#3DModeling</span>
+                                <span class="text-[11px] font-mono bg-neutral-100 text-brandBody px-3 py-1 rounded border border-neutral-200/50">#ReverseEngineering</span>
+                                <span class="text-[11px] font-mono bg-neutral-100 text-brandBody px-3 py-1 rounded border border-neutral-200/50">#ParametricCAD</span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-6">
+                            <div class="bg-[#0b0c10] border border-neutral-800 p-4 rounded-2xl relative overflow-hidden aspect-[16/10] shadow-lg">
+                                <div class="absolute inset-0 grid-bg opacity-5"></div>
+                                <div class="absolute top-0 bottom-0 w-[1.5px] bg-cyan-400 shadow-[0_0_10px_#22d3ee] animate-scan-h z-20 pointer-events-none"></div>
+                                <svg class="w-full h-full relative z-10 opacity-90" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <style>
+                                        .b-grid { stroke: rgba(34, 211, 238, 0.05); }
+                                        .b-wire { stroke: #22d3ee; stroke-width: 1.2; fill: none; }
+                                        .b-dash { stroke: rgba(34, 211, 238, 0.3); stroke-width: 0.8; stroke-dasharray: 4 3; fill: none; }
+                                        .b-dim { stroke: #eab308; stroke-width: 0.8; }
+                                        .b-text { fill: #eab308; font-family: monospace; font-size: 8px; }
+                                        .b-hud { fill: rgba(34, 211, 238, 0.6); font-family: monospace; font-size: 7.5px; }
+                                    </style>
+                                    
+                                    <!-- Drawing Sheet Inner Border -->
+                                    <rect x="10" y="10" width="480" height="280" stroke="rgba(34, 211, 238, 0.15)" stroke-width="1"/>
+                                    
+                                    <!-- Coordinate Grid Line -->
+                                    <line x1="10" y1="150" x2="490" y2="150" class="b-grid" />
+                                    <line x1="250" y1="10" x2="250" y2="290" class="b-grid" />
+                                    
+                                    <!-- Main Extruder Body Left-View (2D Projection) -->
+                                    <g transform="translate(40, 50)">
+                                        <rect x="20" y="50" width="140" height="50" class="b-wire"/>
+                                        <line x1="20" y1="75" x2="160" y2="75" class="b-dash"/>
+                                        <!-- Helical segments representation -->
+                                        <path d="M 20,50 L 40,100 M 40,50 L 60,100 M 60,50 L 80,100 M 80,50 L 100,100 M 100,50 L 120,100 M 120,50 L 140,100" class="b-wire" />
+                                        <line x1="10" y1="75" x2="20" y2="75" class="b-wire" />
+                                        <line x1="160" y1="75" x2="170" y2="75" class="b-wire" />
+                                        <!-- Dimensions -->
+                                        <line x1="20" y1="35" x2="140" y2="35" class="b-dim"/>
+                                        <text x="55" y="30" class="b-text">L = 120.00 mm</text>
+                                        <line x1="10" y1="50" x2="10" y2="100" class="b-dim"/>
+                                        <text x="14" y="115" class="b-text">Ø 50.00</text>
+                                    </g>
+
+                                    <!-- Extruder Section End-View (Cross-Section) -->
+                                    <g transform="translate(310, 80)">
+                                        <circle cx="60" cy="60" r="45" class="b-wire"/>
+                                        <circle cx="60" cy="60" r="15" class="b-wire"/>
+                                        <line x1="10" y1="60" x2="110" y2="60" class="b-dash"/>
+                                        <line x1="60" y1="10" x2="60" y2="110" class="b-dash"/>
+                                        <!-- Helical blade profile representation -->
+                                        <path d="M 60,15 A 45 45 0 0 1 105,60" class="b-wire"/>
+                                        <path d="M 60,105 A 45 45 0 0 1 15,60" class="b-wire"/>
+                                        <line x1="60" y1="60" x2="92" y2="92" class="b-dim"/>
+                                        <text x="75" y="85" class="b-text">R = 45.00</text>
+                                    </g>
+
+                                    <!-- Title Block ISO Minimalist -->
+                                    <rect x="330" y="240" width="150" height="40" stroke="rgba(34, 211, 238, 0.3)" stroke-width="1"/>
+                                    <line x1="330" y1="260" x2="480" y2="260" stroke="rgba(34, 211, 238, 0.3)" stroke-width="1"/>
+                                    <line x1="400" y1="240" x2="400" y2="280" stroke="rgba(34, 211, 238, 0.3)" stroke-width="1"/>
+                                    <text x="335" y="252" class="b-hud" fill="#ffffff">DWG: R. M. HIKAM</text>
+                                    <text x="405" y="252" class="b-hud">SCALE: 1:1</text>
+                                    <text x="335" y="272" class="b-hud">RE-MODEL ID: SE-01</text>
+                                    <text x="405" y="272" class="b-hud" fill="#22d3ee">SYS: CAD_OK</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROYEK 2: Grass Shredding Machine Implementation -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-8">
+                        <div class="lg:col-span-6 lg:order-2 space-y-6">
+                            <div class="space-y-3">
+                                <span class="text-xs font-mono text-cyan-600 bg-cyan-50 px-2.5 py-1 rounded">COMMUNITY SERVICE</span>
+                                <h3 class="font-quicksand font-bold text-2xl text-brandHeading">Grass Shredding Machine Implementation</h3>
+                            </div>
+                            <p class="font-sans text-sm text-brandBody leading-relaxed">
+                                Acted as a technical design assistant to analyze community needs, establish parametric boundaries, write scientific evaluations, and present functional field-performance outcomes at a national seminar. Developed structures based directly on empirical user constraints to optimize throughput under local environments.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="text-[11px] font-mono bg-neutral-100 text-brandBody px-3 py-1 rounded border border-neutral-200/50">#TechnicalAssistance</span>
+                                <span class="text-[11px] font-mono bg-neutral-100 text-brandBody px-3 py-1 rounded border border-neutral-200/50">#ProblemIdentification</span>
+                                <span class="text-[11px] font-mono bg-neutral-100 text-brandBody px-3 py-1 rounded border border-neutral-200/50">#SystemsDeployment</span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-6 lg:order-1">
+                            <div class="bg-[#111111] border border-neutral-200/20 p-6 rounded-2xl relative overflow-hidden aspect-[16/10] flex items-center justify-center shadow-lg">
+                                <div class="absolute inset-0 grid-bg opacity-5"></div>
+                                <svg class="w-full h-full relative z-10" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Flow Line Connector 1 to 2 -->
+                                    <path d="M 130,150 L 230,150" stroke="rgba(34, 211, 238, 0.2)" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M 130,150 L 230,150" stroke="#22d3ee" stroke-width="2" class="flow-line" stroke-linecap="round"/>
+
+                                    <!-- Flow Line Connector 2 to 3 -->
+                                    <path d="M 270,150 L 370,150" stroke="rgba(34, 211, 238, 0.2)" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M 270,150 L 370,150" stroke="#22d3ee" stroke-width="2" class="flow-line" stroke-linecap="round"/>
+
+                                    <!-- Node 1: VoC Data Input -->
+                                    <g class="cursor-pointer group/node" transform="translate(50, 100)">
+                                        <rect x="0" y="0" width="80" height="100" rx="10" fill="#18181b" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" class="transition-all duration-300 group-hover/node:stroke-cyan-400 group-hover/node:fill-neutral-900"/>
+                                        <circle cx="40" cy="35" r="16" fill="rgba(34, 211, 238, 0.1)" stroke="#22d3ee" stroke-width="1.5" class="transition-all group-hover/node:scale-105"/>
+                                        <path d="M 35,35 L 45,35 M 40,30 L 40,40" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round"/>
+                                        <text x="40" y="70" fill="white" font-size="7.5" font-family="monospace" text-anchor="middle">VOC INPUT</text>
+                                        <text x="40" y="82" fill="rgba(34, 211, 238, 0.6)" font-size="6.5" font-family="monospace" text-anchor="middle">USER PROBLEM</text>
+                                    </g>
+
+                                    <!-- Node 2: Parameter Matrix Optimization -->
+                                    <g class="cursor-pointer group/node" transform="translate(210, 100)">
+                                        <rect x="0" y="0" width="80" height="100" rx="10" fill="#18181b" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" class="transition-all duration-300 group-hover/node:stroke-cyan-400 group-hover/node:fill-neutral-900"/>
+                                        <circle cx="40" cy="35" r="16" fill="rgba(250, 204, 21, 0.1)" stroke="#eab308" stroke-width="1.5" class="transition-all group-hover/node:scale-105"/>
+                                        <path d="M 33,35 L 37,39 L 47,29" stroke="#eab308" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <text x="40" y="70" fill="white" font-size="7.5" font-family="monospace" text-anchor="middle">CAD & SIZING</text>
+                                        <text x="40" y="82" fill="rgba(250, 204, 21, 0.6)" font-size="6.5" font-family="monospace" text-anchor="middle">PARAMETRIC</text>
+                                    </g>
+
+                                    <!-- Node 3: Field Verification -->
+                                    <g class="cursor-pointer group/node" transform="translate(370, 100)">
+                                        <rect x="0" y="0" width="80" height="100" rx="10" fill="#18181b" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" class="transition-all duration-300 group-hover/node:stroke-cyan-400 group-hover/node:fill-neutral-900"/>
+                                        <circle cx="40" cy="35" r="16" fill="rgba(16, 185, 129, 0.1)" stroke="#10b981" stroke-width="1.5" class="transition-all group-hover/node:scale-105"/>
+                                        <path d="M 32,38 L 37,33 L 42,38 L 48,30" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <text x="40" y="70" fill="white" font-size="7.5" font-family="monospace" text-anchor="middle">FIELD OUTPUT</text>
+                                        <text x="40" y="82" fill="rgba(16, 185, 129, 0.6)" font-size="6.5" font-family="monospace" text-anchor="middle">VERIFICATION</text>
+                                    </g>
+
+                                    <!-- Blueprint Annotation -->
+                                    <text x="250" y="240" fill="rgba(255,255,255,0.3)" font-family="monospace" font-size="8" text-anchor="middle">WORKFLOW MATRIX: 3-STAGE TRANSIT SYSTEM</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROYEK 3: Trolley Tools Storage Prototype & Simulation -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-8">
+                        <div class="lg:col-span-6 space-y-6">
+                            <div class="space-y-3">
+                                <span class="text-xs font-mono text-cyan-600 bg-cyan-50 px-2.5 py-1 rounded">BUSINESS SIMULATION</span>
+                                <h3 class="font-quicksand font-bold text-2xl text-brandHeading">Trolley Tools Storage Prototype & Simulation</h3>
+                            </div>
+                            <p class="font-sans text-sm text-brandBody leading-relaxed">
+                                Modeled and simulated an optimized layout configuration for a custom trolley tool storage assembly inside FlexSim environment to analyze bottleneck constraints and investment feasibility. Applied House of Quality / QFD matrices to convert target user inputs into parametric CAD prototypes.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="text-[11px] font-mono bg-neutral-100 text-brandBody px-3 py-1 rounded border border-neutral-200/50">#FlexSimSimulation</span>
+                                <span class="text-[11px] font-mono bg-neutral-100 text-brandBody px-3 py-1 rounded border border-neutral-200/50">#AutodeskInventor</span>
+                                <span class="text-[11px] font-mono bg-neutral-100 text-brandBody px-3 py-1 rounded border border-neutral-200/50">#QFD</span>
+                                <span class="text-[11px] font-mono bg-neutral-100 text-brandBody px-3 py-1 rounded border border-neutral-200/50">#VoiceOfCustomer</span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-6">
+                            <div class="bg-[#0c0d0e] border border-neutral-800 p-6 rounded-2xl relative overflow-hidden aspect-[16/10] shadow-lg">
+                                <div class="absolute inset-0 grid-bg opacity-5"></div>
+                                <svg class="w-full h-full relative z-10" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Simulated Conveyor Tracks -->
+                                    <path d="M 60,110 L 400,110" stroke="rgba(255,255,255,0.05)" stroke-width="12" stroke-linecap="round"/>
+                                    <path d="M 60,110 L 400,110" stroke="rgba(34, 211, 238, 0.1)" stroke-width="2" stroke-dasharray="6, 6" stroke-linecap="round"/>
+                                    
+                                    <path d="M 170,110 L 170,200 L 410,200" stroke="rgba(255,255,255,0.05)" stroke-width="12" stroke-linecap="round"/>
+                                    <path d="M 170,110 L 170,200 L 410,200" stroke="rgba(250, 204, 21, 0.1)" stroke-width="2" stroke-dasharray="6, 6" stroke-linecap="round"/>
+
+                                    <!-- Automated Workstations Visualizations -->
+                                    <!-- Cell A: QFD Processing -->
+                                    <g transform="translate(60, 60)">
+                                        <rect x="0" y="0" width="80" height="40" rx="4" fill="#1c1d21" stroke="#22d3ee" stroke-width="1"/>
+                                        <text x="40" y="24" fill="white" font-size="8" font-family="monospace" text-anchor="middle">STATION A</text>
+                                        <text x="40" y="34" fill="rgba(34, 211, 238, 0.6)" font-size="7" font-family="monospace" text-anchor="middle">QFD INPUT</text>
+                                    </g>
+
+                                    <!-- Cell B: Autodesk Assembly -->
+                                    <g transform="translate(210, 140)">
+                                        <rect x="0" y="0" width="80" height="40" rx="4" fill="#1c1d21" stroke="#eab308" stroke-width="1"/>
+                                        <text x="40" y="24" fill="white" font-size="8" font-family="monospace" text-anchor="middle">STATION B</text>
+                                        <text x="40" y="34" fill="rgba(250, 204, 21, 0.6)" font-size="7" font-family="monospace" text-anchor="middle">CAD ASSEMBLY</text>
+                                    </g>
+
+                                    <!-- Cell C: Buffer Zone / Exit -->
+                                    <g transform="translate(360, 60)">
+                                        <rect x="0" y="0" width="80" height="40" rx="4" fill="#1c1d21" stroke="#10b981" stroke-width="1"/>
+                                        <text x="40" y="24" fill="white" font-size="8" font-family="monospace" text-anchor="middle">STATION C</text>
+                                        <text x="40" y="34" fill="rgba(16, 185, 129, 0.6)" font-size="7" font-family="monospace" text-anchor="middle">SIM VERIFY</text>
+                                    </g>
+
+                                    <!-- Shuttling Material Packets (CSS Keyframe Animated SVG Rectangles) -->
+                                    <g class="shuttling-box-1">
+                                        <rect x="100" y="104" width="12" height="12" rx="2" fill="#22d3ee" shadow="0 0 8px #22d3ee"/>
+                                    </g>
+                                    <g class="shuttling-box-2">
+                                        <rect x="100" y="104" width="12" height="12" rx="2" fill="#eab308"/>
+                                    </g>
+
+                                    <!-- Overlay Indicators -->
+                                    <text x="250" y="270" fill="rgba(255,255,255,0.25)" font-family="monospace" font-size="8" text-anchor="middle">SIMULATION ENGINE: FLOW CONSTRAINT TRACKER</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EXPERIENCE & ACTIVITIES TIMELINE -->
+        <section id="timeline" class="pt-16 border-t border-neutral-200/60 scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <!-- Header Kolom Kiri -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="space-y-2">
+                        <span class="block text-xs uppercase tracking-widest font-bold text-neutral-400 font-quicksand">04 / TIMELINE RECORDBYTE</span>
+                        <h2 class="font-quicksand font-light text-3xl md:text-4xl text-brandHeading leading-tight">
+                            Professional <br><span class="font-bold">Experiences</span>
+                        </h2>
+                    </div>
+                    <p class="font-sans text-base text-brandBody leading-relaxed text-justify">
+                        A track record of technical integration, practical organization leadership, and real-world commercial operations performance within corporate and asset management ecosystems.
+                    </p>
+                </div>
+
+                <!-- Jalur Garis Waktu Kolom Kanan -->
+                <div class="lg:col-span-7 relative pl-8 border-l border-neutral-300 space-y-12">
+                    
+                    <!-- Peran 1: Kost Tify -->
+                    <div class="relative group/timeline transition-all duration-300">
+                        <!-- Bulatan Jalur (Centered Bullet point: left offset aligned mathematically at -40px) -->
+                        <span class="absolute -left-[40px] top-1.5 w-4 h-4 rounded-full bg-neutral-300 border-4 border-brandBg group-hover/timeline:bg-brandAccent group-hover/timeline:border-neutral-200 transition-all duration-300"></span>
+                        
+                        <div class="space-y-2 bg-white p-6 rounded-2xl border border-neutral-200/60 group-hover/timeline:border-neutral-400 transition-all duration-300 group-hover/timeline:shadow-sm">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1">
+                                <h4 class="font-quicksand font-bold text-brandHeading text-base">Business and Operations Manager</h4>
+                                <span class="text-xs font-mono text-neutral-400 font-bold">Oct 2025 - Present</span>
+                            </div>
+                            <p class="text-xs uppercase tracking-wider text-neutral-400 font-bold">Kost Tify (Residential Property Management)</p>
+                            <ul class="list-disc pl-4 space-y-1.5 text-xs text-brandBody leading-relaxed pt-2">
+                                <li>Managed tenant relations and implemented structural retention initiatives to ensure long-term property stability, maintaining a consistent occupancy rate of 60%.</li>
+                                <li>Drove a 60% conversion rate from initial surveys to confirmed bookings within a 3-month period.</li>
+                                <li>Formulated a competitive, data-driven pricing architecture to optimize revenue based on deep competitive market studies.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Peran 2: Product Development Lab -->
+                    <div class="relative group/timeline transition-all duration-300">
+                        <!-- Bulatan Jalur -->
+                        <span class="absolute -left-[40px] top-1.5 w-4 h-4 rounded-full bg-neutral-300 border-4 border-brandBg group-hover/timeline:bg-brandAccent group-hover/timeline:border-neutral-200 transition-all duration-300"></span>
+                        
+                        <div class="space-y-2 bg-white p-6 rounded-2xl border border-neutral-200/60 group-hover/timeline:border-neutral-400 transition-all duration-300 group-hover/timeline:shadow-sm">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1">
+                                <h4 class="font-quicksand font-bold text-brandHeading text-base">Laboratory Staff & Practicum Coordinator</h4>
+                                <span class="text-xs font-mono text-neutral-400 font-bold">Feb 2024 - Feb 2025</span>
+                            </div>
+                            <p class="text-xs uppercase tracking-wider text-neutral-400 font-bold">Product Development Laboratory</p>
+                            <ul class="list-disc pl-4 space-y-1.5 text-xs text-brandBody leading-relaxed pt-2">
+                                <li>Redesigned and updated the Product Development practicum module using Autodesk Inventor to improve parametric CAD modeling precision.</li>
+                                <li>Coordinated and optimized complex scheduling workflows for 300+ students per semester, mitigating potential logistical constraints to under 10%.</li>
+                                <li>Managed laboratory performance assessment and student attendance databases using advanced MS Excel functions with 100% accuracy.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Peran 3: PT Telekomunikasi Indonesia -->
+                    <div class="relative group/timeline transition-all duration-300">
+                        <!-- Bulatan Jalur -->
+                        <span class="absolute -left-[40px] top-1.5 w-4 h-4 rounded-full bg-neutral-300 border-4 border-brandBg group-hover/timeline:bg-brandAccent group-hover/timeline:border-neutral-200 transition-all duration-300"></span>
+                        
+                        <div class="space-y-2 bg-white p-6 rounded-2xl border border-neutral-200/60 group-hover/timeline:border-neutral-400 transition-all duration-300 group-hover/timeline:shadow-sm">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1">
+                                <h4 class="font-quicksand font-bold text-brandHeading text-base">Billing Data Management Intern</h4>
+                                <span class="text-xs font-mono text-neutral-400 font-bold">Jun 2024 - Aug 2024</span>
+                            </div>
+                            <p class="text-xs uppercase tracking-wider text-neutral-400 font-bold">PT Telekomunikasi Indonesia, Tbk</p>
+                            <ul class="list-disc pl-4 space-y-1.5 text-xs text-brandBody leading-relaxed pt-2">
+                                <li>Identified and analyzed a 2.48% financial deviation within the billing reconciliation process for the July 2024 period, validating operational records.</li>
+                                <li>Conducted Root Cause Analysis (RCA) utilizing Fishbone Diagrams to map vulnerabilities across Man, Machine, Method, Material, and Environment factors, delivering structural improvement insights.</li>
+                                <li>Formulated reconciliation standard operating procedures (SOPs) to mitigate future enterprise billing anomalies.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- VERIFIED TOOLING & CREDENTIALS GRID -->
+        <section id="tooling" class="pt-16 border-t border-neutral-200/60 scroll-mt-24">
+            <div class="space-y-12">
+                
+                <div class="space-y-2">
+                    <span class="block text-xs uppercase tracking-widest font-bold text-neutral-400 font-quicksand">05 / ENGINEERING SUITE</span>
+                    <h2 class="font-quicksand font-light text-3xl md:text-4xl text-brandHeading">
+                        Tooling & <span class="font-bold">Proficiencies</span>
+                    </h2>
+                    <p class="text-sm text-neutral-500 leading-relaxed">
+                        Primary industrial software suites verified through real-world implementation and formal credentials.
+                    </p>
+                </div>
+
+                <!-- Bagian Grid Logo SVG Kustom -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    
+                    <!-- Autodesk Inventor -->
+                    <div class="bg-white p-6 rounded-2xl border border-neutral-200/60 flex flex-col items-center text-center space-y-4 shadow-sm hover:border-brandAccent transition-all">
+                        <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="48" height="48" rx="8" fill="#18181b"/>
+                            <!-- Abstract CAD Box isometric -->
+                            <path d="M 24,12 L 36,18 L 36,30 L 24,36 L 12,30 L 12,18 Z" stroke="#22d3ee" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+                            <line x1="24" y1="12" x2="24" y2="36" stroke="#22d3ee" stroke-width="1" />
+                            <line x1="12" y1="18" x2="24" y2="24" stroke="#22d3ee" stroke-width="1" />
+                            <line x1="36" y1="18" x2="24" y2="24" stroke="#22d3ee" stroke-width="1" />
+                        </svg>
+                        <div>
+                            <span class="block font-quicksand font-bold text-xs text-brandHeading uppercase tracking-wider">Autodesk Inventor</span>
+                            <span class="block text-[10px] text-neutral-400 font-mono mt-0.5">3D CAD Modeling</span>
+                        </div>
+                    </div>
+
+                    <!-- Blender -->
+                    <div class="bg-white p-6 rounded-2xl border border-neutral-200/60 flex flex-col items-center text-center space-y-4 shadow-sm hover:border-brandAccent transition-all">
+                        <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="48" height="48" rx="8" fill="#18181b"/>
+                            <!-- Minimal Blender Eye -->
+                            <circle cx="24" cy="24" r="10" stroke="#f97316" stroke-width="2" fill="none"/>
+                            <circle cx="24" cy="24" r="4" fill="#38bdf8"/>
+                            <path d="M 28,16 L 36,10 M 32,20 L 40,18" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <div>
+                            <span class="block font-quicksand font-bold text-xs text-brandHeading uppercase tracking-wider">Blender 3D</span>
+                            <span class="block text-[10px] text-neutral-400 font-mono mt-0.5">Product Rendering</span>
+                        </div>
+                    </div>
+
+                    <!-- FlexSim -->
+                    <div class="bg-white p-6 rounded-2xl border border-neutral-200/60 flex flex-col items-center text-center space-y-4 shadow-sm hover:border-brandAccent transition-all">
+                        <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="48" height="48" rx="8" fill="#18181b"/>
+                            <!-- Abstract Process Flow Nodes -->
+                            <circle cx="16" cy="18" r="4" stroke="#a855f7" stroke-width="1.5"/>
+                            <circle cx="32" cy="30" r="4" stroke="#a855f7" stroke-width="1.5"/>
+                            <path d="M 20,20 Q 24,24 28,28" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="3 3"/>
+                        </svg>
+                        <div>
+                            <span class="block font-quicksand font-bold text-xs text-brandHeading uppercase tracking-wider">FlexSim Simulation</span>
+                            <span class="block text-[10px] text-neutral-400 font-mono mt-0.5">Layout Optimization</span>
+                        </div>
+                    </div>
+
+                    <!-- Microsoft Excel -->
+                    <div class="bg-white p-6 rounded-2xl border border-neutral-200/60 flex flex-col items-center text-center space-y-4 shadow-sm hover:border-brandAccent transition-all">
+                        <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="48" height="48" rx="8" fill="#18181b"/>
+                            <!-- Grid Pattern with letter 'X' -->
+                            <rect x="14" y="14" width="20" height="20" rx="2" stroke="#16a34a" stroke-width="1.5" fill="none"/>
+                            <line x1="24" y1="14" x2="24" y2="34" stroke="#16a34a" stroke-width="1"/>
+                            <line x1="14" y1="24" x2="34" y2="24" stroke="#16a34a" stroke-width="1"/>
+                            <path d="M 28,18 L 34,22" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <div>
+                            <span class="block font-quicksand font-bold text-xs text-brandHeading uppercase tracking-wider">Advanced Excel</span>
+                            <span class="block text-[10px] text-neutral-400 font-mono mt-0.5">Data Analysis & Database</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Rangkuman Linear Lencana Kredensial di Bawah Grid Tooling -->
+                <div class="flex flex-wrap gap-3 pt-4 justify-center">
+                    <span class="inline-flex items-center space-x-2 bg-neutral-200/50 border border-neutral-300/50 px-4 py-2 rounded-full text-xs text-brandBody font-semibold font-quicksand">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-neutral-700"></i>
+                        <span>3D Modeling Training Certificate – Certified Technical Design Proficiency (2026)</span>
+                    </span>
+                    <span class="inline-flex items-center space-x-2 bg-neutral-200/50 border border-neutral-300/50 px-4 py-2 rounded-full text-xs text-brandBody font-semibold font-quicksand">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-neutral-700"></i>
+                        <span>AI-Powered Career Preparation Certificate – Gemini AI Implementation (2026)</span>
+                    </span>
+                    <span class="inline-flex items-center space-x-2 bg-neutral-200/50 border border-neutral-300/50 px-4 py-2 rounded-full text-xs text-brandBody font-semibold font-quicksand">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-neutral-700"></i>
+                        <span>Digital Marketing Certificate – Data-Driven Market Research (2026)</span>
+                    </span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER & CONTACT -->
+    <footer class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 py-12 border-t border-neutral-200/50 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-neutral-400">
+        <div class="space-y-2 text-center md:text-left">
+            <p class="font-quicksand font-bold text-brandHeading text-sm tracking-wider">RIFAT MUHAMMAD HIKAM</p>
+            <p>&copy; 2026. Constructed natively for clean, structural compliance.</p>
+        </div>
+        <div class="flex items-center space-x-6">
+            <a href="https://www.linkedin.com/in/rifathikam" target="_blank" class="hover:text-brandHeading transition-colors flex items-center space-x-1.5 font-bold uppercase tracking-wider text-[11px]">
+                <i data-lucide="linkedin" class="w-4 h-4 text-neutral-700"></i>
+                <span>LinkedIn</span>
+            </a>
+            <span class="h-4 w-[1px] bg-neutral-300"></span>
+            <a href="mailto:rifatmhikam1@gmail.com" class="hover:text-brandHeading transition-colors flex items-center space-x-1.5 font-bold uppercase tracking-wider text-[11px]">
+                <i data-lucide="mail" class="w-4 h-4 text-neutral-700"></i>
+                <span>Email Direct</span>
+            </a>
+            <span class="h-4 w-[1px] bg-neutral-300"></span>
+            <span class="font-semibold text-neutral-500">Bandung, Indonesia</span>
+        </div>
+    </footer>
+
+    <!-- MODAL PREVIEW CV (100% COMPLETE UNABRIDGED COPY) -->
+    <div id="cvModal" class="fixed inset-0 bg-brandAccent/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-brandBg w-full max-w-4xl rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[95vh]">
+            
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-neutral-200/80 flex items-center justify-between bg-white">
+                <div class="flex items-center space-x-3">
+                    <i data-lucide="file-check" class="w-5 h-5 text-brandAccent"></i>
+                    <span class="font-quicksand font-bold text-lg text-brandHeading tracking-wider">Document Control Panel (Full Verified CV)</span>
+                </div>
+                <button onclick="closeCvModal()" class="p-2 hover:bg-neutral-100 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-5 h-5 text-brandAccent"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content (Complete unabridged copy from PDF) -->
+            <div id="printableCvArea" class="p-8 overflow-y-auto space-y-8 text-sm">
+                
+                <!-- Inner CV header -->
+                <div class="text-center space-y-2 border-b border-neutral-200 pb-6">
+                    <h2 class="font-quicksand font-bold text-3xl text-brandHeading tracking-wide">RIFAT MUHAMMAD HIKAM</h2>
+                    <p class="text-xs tracking-widest uppercase text-neutral-500 font-semibold">
+                        +6281313283581 | <a href="mailto:rifatmhikam1@gmail.com" class="hover:underline">rifatmhikam1@gmail.com</a> | <a href="https://www.linkedin.com/in/rifathikam" target="_blank" class="hover:underline">linkedin.com/in/rifathikam</a>
+                    </p>
+                    <p class="text-xs text-neutral-400">Bandung, Indonesia</p>
+                </div>
+
+                <!-- Professional Summary -->
+                <div class="space-y-3">
+                    <h3 class="font-quicksand font-bold text-sm tracking-widest text-brandHeading uppercase border-b-2 border-brandAccent pb-1">Professional Summary</h3>
+                    <p class="leading-relaxed text-brandBody text-justify">
+                        An Analytical and Detail-Oriented Industrial Engineering Graduate from Telkom University with a GPA 3.60/4.00, specializing in systems optimization, technical design precision, and operational efficiency. Proven track record in managing laboratory administration for 300+ students and directing commercial operations for property assets. Proficient in utilizing Autodesk Inventor for structured technical modeling and applying data-driven workflows to enhance process performance. Equipped with strong structural compliance and a collaborative mindset, aiming to deliver measurable value within PT Telkom's operational and digital business ecosystem.
+                    </p>
+                </div>
+
+                <!-- Education Section -->
+                <div class="space-y-4">
+                    <h3 class="font-quicksand font-bold text-sm tracking-widest text-brandHeading uppercase border-b-2 border-brandAccent pb-1">Education</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between font-bold text-brandHeading">
+                            <span>Telkom University</span>
+                            <span>Bandung, Indonesia</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-brandBody font-semibold">
+                            <span>Bachelor of Industrial Engineering | GPA: 3.60/4.00</span>
+                            <span>Sep 2021 - Jan 2026</span>
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1 text-xs text-brandBody mt-2">
+                            <li>Awarded Faculty-Level Outstanding Graduate recognition for achieving the maximum Student Activity Score of 300 points.</li>
+                            <li>Selected as an Active Member of the Visual Design Research & Competition Team, achieving a "Very Good" performance evaluation rating.</li>
+                            <li>Engaged as a Core Member of the Product Development Laboratory Research Group, collaborating on specialized product engineering studies.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Work Experience Section -->
+                <div class="space-y-6">
+                    <h3 class="font-quicksand font-bold text-sm tracking-widest text-brandHeading uppercase border-b-2 border-brandAccent pb-1">Work Experiences</h3>
+                    
+                    <!-- Job 1 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between font-bold text-brandHeading">
+                            <span>Kost Tify (Residential Property Management)</span>
+                            <span>Bandung, Indonesia</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-brandBody font-semibold">
+                            <span>Business and Operations Manager</span>
+                            <span>Oct 2025 - Present</span>
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1 text-xs text-brandBody mt-2">
+                            <li>Managed tenant relations and implemented structural retention initiatives to ensure long-term property stability, maintaining a consistent occupancy rate of 60%.</li>
+                            <li>Drove a 60% conversion rate from initial surveys to confirmed bookings within a 3-month period.</li>
+                            <li>Analyzed competitors' market pricing trends and formulated a competitive, data-driven pricing architecture to optimize gross revenue.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Job 2 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between font-bold text-brandHeading">
+                            <span>Product Development Laboratory</span>
+                            <span>Bandung, Indonesia</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-brandBody font-semibold">
+                            <span>Laboratory Staff & Practicum Coordinator</span>
+                            <span>Feb 2024 - Feb 2025</span>
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1 text-xs text-brandBody mt-2">
+                            <li>Coordinated and optimized complex practicum schedules for over 300 students per semester, reducing potential spatial and timeline conflicts to less than 10%.</li>
+                            <li>Managed the laboratory assessment and attendance database with 100% data accuracy utilizing advanced Microsoft Excel functions.</li>
+                            <li>Redesigned and updated the Product Development practicum module to enhance students' technical understanding, resulting in an average final evaluation score of 95% due to enhanced technical clarity.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Job 3 (PT Telkom) -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between font-bold text-brandHeading">
+                            <span>PT Telekomunikasi Indonesia, Tbk</span>
+                            <span>Bandung, Indonesia</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-brandBody font-semibold">
+                            <span>Billing Data Management Intern</span>
+                            <span>Jun 2024 - Aug 2024</span>
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1 text-xs text-brandBody mt-2">
+                            <li>Identified and analysed a 2.48% financial deviation within the billing reconciliation process for the July 2024 period, ensuring data consistency between internal and external enterprise systems.</li>
+                            <li>Conducted Root Cause Analysis (RCA) utilizing Fishbone Diagrams to map operational vulnerabilities across Man, Machine, Method, Material, and Environment factors, delivering structural improvement insights.</li>
+                            <li>Formulated strategic operational recommendations, including the standardization of billing reconciliation procedures, continuous data validation protocols, and technical training frameworks to mitigate future anomalies.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Organizational Experiences Section -->
+                <div class="space-y-4">
+                    <h3 class="font-quicksand font-bold text-sm tracking-widest text-brandHeading uppercase border-b-2 border-brandAccent pb-1">Organizational Experiences</h3>
+                    
+                    <!-- Org 1 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between font-bold text-brandHeading">
+                            <span>Al-Fath Universitas Telkom</span>
+                            <span>Bandung, Indonesia</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-brandBody font-semibold">
+                            <span>Head of Academic Department</span>
+                            <span>Feb 2023 - Feb 2024</span>
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1 text-xs text-brandBody mt-1">
+                            <li>Elevated the academic standards for members of Al-Fath Faculty of Industrial Engineering through structured coaching programs.</li>
+                            <li>Implemented the Study Group work program with a verified program success rate of 89.3%.</li>
+                            <li>Disseminated critical academic information and regulatory updates to active members across the Faculty of Industrial Engineering.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Org 2 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between font-bold text-brandHeading">
+                            <span>Introduction to Campus Life (PKKMB) Telkom University</span>
+                            <span>Bandung, Indonesia</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-brandBody font-semibold">
+                            <span>Liaison Officer Staff</span>
+                            <span>Jul 2023 - Sep 2023</span>
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1 text-xs text-brandBody mt-1">
+                            <li>Managed and mentored a cohort of 24 freshman students, maintaining a 90% attendance and engagement rate throughout the entire onboarding program.</li>
+                            <li>Facilitated intensive communication channels regarding assignments and procedures, ensuring participant participant clarity within a strict 5% margin of error.</li>
+                            <li>Enforced code of conduct and institutional regulations, successfully maintaining a low disciplinary violation rate of under 10%.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Projects Section -->
+                <div class="space-y-4">
+                    <h3 class="font-quicksand font-bold text-sm tracking-widest text-brandHeading uppercase border-b-2 border-brandAccent pb-1">Projects</h3>
+                    <ul class="list-disc pl-5 space-y-3 text-xs text-brandBody">
+                        <li>
+                            <strong class="text-brandHeading">Engineering Thesis Project (2025):</strong> Executed a reverse engineering workflow on a screw extruder component to improve material flow efficiency; utilized Autodesk Inventor for parametric CAD modeling, dimensional analysis, and precise technical drawing generation.
+                        </li>
+                        <li>
+                            <strong class="text-brandHeading">Community Service Projects (2025):</strong> Acted as a student assistant to a lecturer in identifying user problems, writing scientific articles, and presenting the implementation results of a grass shredding machine at a national seminar as part of a community service program in Sumedang Regency.
+                        </li>
+                        <li>
+                            <strong class="text-brandHeading">Business Simulation & Product Design Projects (2023):</strong> Designed and simulated an optimized production system layout for a trolley tools storage unit using FlexSim software to analyze workflow constraints and financial feasibility. Integrated Quality Function Deployment (QFD) and Voice of Customer (VoC) methodologies to construct a functional tool storage prototype using Autodesk Inventor.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Certifications & Skills Section -->
+                <div class="space-y-4">
+                    <h3 class="font-quicksand font-bold text-sm tracking-widest text-brandHeading uppercase border-b-2 border-brandAccent pb-1">Certifications & Skills</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <span class="font-bold text-brandHeading block mb-2">Certifications:</span>
+                            <ul class="list-disc pl-5 space-y-1 text-brandBody">
+                                <li>AI-Powered Career Preparation & Optimization Certificate (2026)</li>
+                                <li>3D Modeling Training Certificate - Certified Technical Design Proficiency (2026)</li>
+                                <li>Introduction to Digital Marketing Certificate - Data-Driven Market Research (2026)</li>
+                                <li>Visual Design Research and Competition Team - Research Group (2022)</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <span class="font-bold text-brandHeading block mb-1">Hard Skills:</span>
+                                <p class="text-brandBody">3D Mechanical Modeling (Autodesk Inventor), Blender (Product Visualization), Advanced Microsoft Excel, Systems Optimization, Business Simulation.</p>
+                            </div>
+                            <div>
+                                <span class="font-bold text-brandHeading block mb-1">Soft Skills & Core Values:</span>
+                                <p class="text-brandBody">Highly Detailed Operations, Structural Compliance, Analytical Problem Solving, Team Collaboration, Customer Relations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tombol Tindakan Modal -->
+            <div class="p-6 border-t border-neutral-200/80 bg-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <span class="text-xs text-neutral-400">Export options available for local compilation:</span>
+                <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+                    <button onclick="closeCvModal()" class="px-5 py-2.5 rounded text-xs font-bold text-brandBody hover:bg-neutral-100 transition-colors uppercase tracking-widest">
+                        Close
+                    </button>
+                    <!-- Back-up 1: Native Print to PDF System (Highly reliable) -->
+                    <button onclick="printCvDocument()" class="flex items-center space-x-2 bg-neutral-800 text-white px-5 py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-neutral-900 transition-colors">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        <span>Print / Save as PDF</span>
+                    </button>
+                    <!-- Back-up 2: Client-side Markdown download generator -->
+                    <button onclick="generateTextCvDownload()" class="flex items-center space-x-2 bg-brandAccent text-white px-5 py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-black transition-colors">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Download Plain Text</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- VERIFIED CREDENTIALS MODAL -->
+    <div id="credentialModal" class="fixed inset-0 bg-brandAccent/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[90vh]">
+            
+            <!-- Modal Header -->
+            <div class="p-5 border-b border-neutral-200 flex items-center justify-between">
+                <div class="absolute top-4 right-4 z-50">
+                    <button onclick="closeCredentialModal()" class="p-1.5 hover:bg-neutral-100 rounded-full transition-colors">
+                        <i data-lucide="x" class="w-5 h-5 text-brandAccent"></i>
+                    </button>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-brandAccent"></i>
+                    <span class="font-quicksand font-bold text-base text-brandHeading tracking-wider">Secured Credential Verification</span>
+                </div>
+            </div>
+
+            <!-- Credential Content viewport (Injected dynamically) -->
+            <div id="credentialContainer" class="p-8 overflow-y-auto bg-neutral-50/50">
+                <!-- Dynamic markup injected here -->
+            </div>
+
+            <!-- Modal footer (Clean and minimalist Close action only) -->
+            <div class="p-5 border-t border-neutral-200 bg-white flex items-center justify-between text-xs">
+                <span class="text-neutral-400 font-mono" id="credentialModalMetadata">ID: VERIFIED-DOC</span>
+                <div class="flex space-x-2">
+                    <button onclick="closeCredentialModal()" class="px-4 py-2 rounded font-bold text-brandBody hover:bg-neutral-100 transition-colors uppercase tracking-widest text-[10px] border border-neutral-200 px-4 py-2">
+                        Close
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SYSTEM TOAST MESSAGE -->
+    <div id="toastMessage" class="fixed bottom-6 right-6 glass-card px-5 py-3.5 rounded-xl shadow-xl border border-neutral-200/80 transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center space-x-3 max-w-sm">
+        <div class="p-1.5 rounded-lg bg-brandAccent text-white" id="toastIconContainer">
+            <i data-lucide="info" class="w-4 h-4" id="toastIcon"></i>
+        </div>
+        <div>
+            <p class="text-xs font-bold text-brandHeading" id="toastTitle">System Notification</p>
+            <p class="text-[11px] text-neutral-500 mt-0.5" id="toastDesc">Details here...</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTROL JAVASCRIPT -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Programmatic smooth scroll to prevent SPA hash-nav break on dynamic web shares
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.hasAttribute('onclick')) return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Viewport Switcher Logic (Hero Section Right column switcher)
+        let activeVisualMode = 'profile';
+
+        function switchVisualMode(mode) {
+            if (activeVisualMode === mode) return;
+
+            const profileView = document.getElementById('profileViewport');
+            const blueprintView = document.getElementById('blueprintViewport');
+            const btnProfile = document.getElementById('btnProfileMode');
+            const btnBlueprint = document.getElementById('btnBlueprintMode');
+            const statusText = document.getElementById('viewportStatusText');
+            const dimensionsText = document.getElementById('viewportDimensions');
+
+            if (mode === 'profile') {
+                btnProfile.className = "text-xs uppercase tracking-wider font-semibold px-3 py-1.5 rounded transition-all duration-300 bg-white text-brandHeading shadow-sm";
+                btnBlueprint.className = "text-xs uppercase tracking-wider font-semibold px-3 py-1.5 rounded transition-all duration-300 text-neutral-500 hover:text-brandHeading";
+
+                profileView.classList.replace('opacity-0', 'opacity-100');
+                profileView.classList.add('z-10');
+                blueprintView.classList.replace('opacity-100', 'opacity-0');
+                blueprintView.classList.remove('z-10');
+
+                statusText.innerText = "RIFAT_M_HIKAM.JPG";
+                dimensionsText.innerText = "DIM: 2000 x 2500 px";
+
+                activeVisualMode = 'profile';
+            } else {
+                btnBlueprint.className = "text-xs uppercase tracking-wider font-semibold px-3 py-1.5 rounded transition-all duration-300 bg-white text-brandHeading shadow-sm";
+                btnProfile.className = "text-xs uppercase tracking-wider font-semibold px-3 py-1.5 rounded transition-all duration-300 text-neutral-500 hover:text-brandHeading";
+
+                blueprintView.classList.replace('opacity-0', 'opacity-100');
+                blueprintView.classList.add('z-10');
+                profileView.classList.replace('opacity-100', 'opacity-0');
+                profileView.classList.remove('z-10');
+
+                statusText.innerText = "BLUEPRINT_SCREW_EXTRUDER.SVG";
+                dimensionsText.innerText = "VECTOR MODEL: 2D METRIC";
+
+                activeVisualMode = 'blueprint';
+            }
+        }
+
+        // Image Load Fail Handler with descriptive diagnostic details
+        function handleImgError(image) {
+            image.onerror = null; // Prevent cycle
+            const container = image.parentNode;
+            container.innerHTML = `
+                <div class="flex flex-col items-center justify-center p-8 text-center h-full w-full bg-neutral-900 text-neutral-300">
+                    <div class="w-14 h-14 border border-neutral-700 rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="image" class="w-6 h-6 text-neutral-400"></i>
+                    </div>
+                    <span class="font-quicksand font-bold text-xs tracking-widest text-white uppercase">[ FOTO PROFIL ]</span>
+                    <span class="text-[10px] text-neutral-400 mt-2 font-mono">File Target: "foto-pro.jpg"</span>
+                    <p class="text-[10px] text-neutral-500 mt-3 max-w-xs leading-relaxed">
+                        Jika foto Anda tidak muncul di browser lokal Anda, pastikan file gambar bernama <strong class="text-neutral-300">foto-pro.jpg</strong> sudah diletakkan pada folder yang sama dengan file HTML ini.
+                    </p>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Modal triggers
+        function openCvModal() {
+            const modal = document.getElementById('cvModal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100');
+        }
+
+        function closeCvModal() {
+            const modal = document.getElementById('cvModal');
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Fail-safe Print Document system
+        function printCvDocument() {
+            window.print();
+        }
+
+        // Fail-safe dynamic download compiler (Compiles unabridged CV to clean Plain Text / Markdown)
+        function generateTextCvDownload() {
+            const cvText = `RIFAT MUHAMMAD HIKAM
+Bandung, Indonesia | rifatmhikam1@gmail.com | linkedin.com/in/rifathikam
+
+================================================================================
+PROFESSIONAL SUMMARY
+================================================================================
+An Analytical and Detail-Oriented Industrial Engineering Graduate from Telkom University with a GPA 3.60/4.00, specializing in systems optimization, technical design precision, and operational efficiency. Proven track record in managing laboratory administration for 300+ students and directing commercial operations for property assets. Proficient in utilizing Autodesk Inventor for structured technical modeling and applying data-driven workflows to enhance process performance. Equipped with strong structural compliance and a collaborative mindset, aiming to deliver measurable value within PT Telkom's operational and digital business ecosystem.
+
+================================================================================
+EDUCATION
+================================================================================
+Telkom University - Bandung, Indonesia
+Bachelor of Industrial Engineering | GPA: 3.60/4.00 (Sep 2021 - Jan 2026)
+- Awarded Faculty-Level Outstanding Graduate recognition for achieving the maximum Student Activity Score of 300 points.
+- Selected as an Active Member of the Visual Design Research & Competition Team, achieving a "Very Good" performance evaluation rating.
+- Engaged as a Core Member of the Product Development Laboratory Research Group, collaborating on specialized product engineering studies.
+
+================================================================================
+WORK EXPERIENCES
+================================================================================
+Kost Tify (Residential Property Management) - Bandung, Indonesia
+Business and Operations Manager (Oct 2025 - Present)
+- Managed tenant relations and implemented structural retention initiatives to ensure long-term property stability, maintaining a consistent occupancy rate of 60%.
+- Drove a 60% conversion rate from initial surveys to confirmed bookings within a 3-month period.
+- Analyzed competitors' market pricing trends and formulated a competitive, data-driven pricing architecture to optimize gross revenue.
+
+Product Development Laboratory - Bandung, Indonesia
+Laboratory Staff & Practicum Coordinator (Feb 2024 - Feb 2025)
+- Coordinated and optimized complex practicum schedules for over 300 students per semester, reducing potential spatial and timeline conflicts to less than 10%.
+- Managed the laboratory assessment and attendance database with 100% data accuracy utilizing advanced Microsoft Excel functions.
+- Redesigned and updated the Product Development practicum module to enhance students' technical understanding, resulting in an average final evaluation score of 95% due to enhanced technical clarity.
+
+PT Telekomunikasi Indonesia, Tbk - Bandung, Indonesia
+Billing Data Management Intern (Jun 2024 - Aug 2024)
+- Identified and analysed a 2.48% financial deviation within the billing reconciliation process for the July 2024 period, ensuring data consistency between internal and external enterprise systems.
+- Conducted Root Cause Analysis (RCA) utilizing Fishbone Diagrams to map operational vulnerabilities across Man, Machine, Method, Material, and Environment factors, delivering structural improvement insights.
+- Formulated strategic operational recommendations, including the standardization of billing reconciliation procedures, continuous data validation protocols, and technical training frameworks to mitigate future anomalies.
+
+================================================================================
+ORGANIZATIONAL EXPERIENCES
+================================================================================
+Al-Fath Universitas Telkom - Bandung, Indonesia
+Head of Academic Department (Feb 2023 - Feb 2024)
+- Elevated the academic standards for members of Al-Fath Faculty of Industrial Engineering through structured coaching programs.
+- Implemented the Study Group work program with a verified program success rate of 89.3%.
+- Disseminated critical academic information and regulatory updates to active members across the Faculty of Industrial Engineering.
+
+Introduction to Campus Life (PKKMB) Telkom University - Bandung, Indonesia
+Liaison Officer Staff (Jul 2023 - Sep 2023)
+- Managed and mentored a cohort of 24 freshman students, maintaining a 90% attendance and engagement rate throughout the entire onboarding program.
+- Facilitated intensive communication channels regarding assignments and procedures, ensuring participant participant clarity within a strict 5% margin of error.
+- Enforced code of conduct and institutional regulations, successfully maintaining a low disciplinary violation rate of under 10%.
+
+================================================================================
+PROJECTS
+================================================================================
+- Engineering Thesis Project (2025): Executed a reverse engineering workflow on a screw extruder component to improve material flow efficiency; utilized Autodesk Inventor for parametric CAD modeling, dimensional analysis, and precise technical drawing generation.
+- Community Service Projects (2025): Acted as a student assistant to a lecturer in identifying user problems, writing scientific articles, and presenting the implementation results of a grass shredding machine at a national seminar as part of a community service program in Sumedang Regency.
+- Business Simulation & Product Design Projects (2023): Designed and simulated an optimized production system layout for a trolley tools storage unit using FlexSim software to analyze workflow constraints and financial feasibility. Integrated Quality Function Deployment (QFD) and Voice of Customer (VoC) methodologies to construct a functional tool storage prototype using Autodesk Inventor.
+
+================================================================================
+CERTIFICATIONS & SKILLS
+================================================================================
+Certifications:
+- AI-Powered Career Preparation & Optimization Certificate (2026)
+- 3D Modeling Training Certificate - Certified Technical Design Proficiency (2026)
+- Introduction to Digital Marketing Certificate - Data-Driven Market Research (2026)
+- Visual Design Research and Competition Team - Research Group (2022)
+
+Hard Skills: 3D Mechanical Modeling (Autodesk Inventor), Blender (Product Visualization), Advanced Microsoft Excel, Systems Optimization, Business Simulation.
+Soft Skills: Highly Detailed Operations, Structural Compliance, Analytical Problem Solving, Team Collaboration, Customer Relations.`;
+
+            const blob = new Blob([cvText], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'CV_Rifat_Muhammad_Hikam.txt';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            triggerToast("Download Started", "Dokumen CV berhasil dikompilasi ke format teks fungsional.", "file-check");
+        }
+
+        // Verified Credentials database for dynamic replica generation
+        const credentialsData = {
+            cad_modeling: {
+                title: "3D Modeling Training Certificate",
+                fileName: "3D_Modeling_Training_Certificate.pdf",
+                metadata: "BBPVP BANDUNG | CERT: 2605073CA6B3E5",
+                html: `
+                    <div class="bg-white border-2 border-neutral-200 p-8 rounded-xl shadow-sm font-sans space-y-6">
+                        <div class="text-center pb-4 border-b border-neutral-200">
+                            <h3 class="font-bold text-neutral-800 text-lg uppercase tracking-wider">KEMENTERIAN KETENAGAKERJAAN REPUBLIK INDONESIA</h3>
+                            <p class="text-xs text-neutral-500 font-mono mt-1">Balai Besar Pelatihan Vokasi dan Productivity (BBPVP) Bandung</p>
+                        </div>
+                        <div class="text-center space-y-2">
+                            <h4 class="font-quicksand font-bold text-2xl text-brandHeading tracking-widest">SERTIFIKAT KELULUSAN</h4>
+                            <p class="text-xs font-mono text-neutral-500">No: 2605073CA6B3E5</p>
+                        </div>
+                        <div class="text-center space-y-4 py-4">
+                            <p class="text-xs text-neutral-500 uppercase tracking-widest">Awarded To:</p>
+                            <h5 class="text-xl font-bold text-brandHeading font-quicksand border-b border-neutral-200 pb-2 w-fit mx-auto">Rifat Muhammad Hikam</h5>
+                            <p class="text-xs text-neutral-600 leading-relaxed max-w-md mx-auto">
+                                Telah dinyatakan <strong class="text-emerald-600">LULUS</strong> pelatihan <strong class="text-brandHeading">Pembuatan Model 3D dengan Sistem CAD</strong> BBPVP Bandung selama 8 jam pelatihan yang dilaksanakan pada tanggal 05-05-2026.
+                            </p>
+                        </div>
+                        <div class="border-t border-neutral-100 pt-4">
+                            <span class="block text-xs uppercase font-bold text-neutral-400 mb-2">Unit Kompetensi yang Dicapai:</span>
+                            <table class="w-full text-left text-xs border border-neutral-200">
+                                <thead class="bg-neutral-50">
+                                    <tr>
+                                        <th class="p-2 border-r border-b border-neutral-200">Unit Kompetensi</th>
+                                        <th class="p-2 border-r border-b border-neutral-200">Kode Unit</th>
+                                        <th class="p-2 border-b border-neutral-200 text-center">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="p-2 border-r border-neutral-200 font-semibold">Membuat Model 3D dengan Sistem CAD</td>
+                                        <td class="p-2 border-r border-neutral-200 font-mono">C.28LOG09.008.2</td>
+                                        <td class="p-2 text-center font-bold text-emerald-600 bg-emerald-50/50">Lulus</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pt-6 flex justify-between items-end text-xs">
+                            <div class="text-left font-mono text-[10px] text-neutral-400">
+                                <p>Antapani Kidul, Bandung</p>
+                                <p>Verified System Check</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-neutral-500">Kepala BBPVP Bandung</p>
+                                <p class="font-bold text-brandHeading mt-4">DR. RENI ROSYIDA MUTHMAINNAH</p>
+                                <p class="text-[9px] text-neutral-400 font-mono">S.KM., M.SI., M.KES</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            ai_readiness: {
+                title: "AI-Powered Career Preparation & Optimization",
+                fileName: "AI-Powered_Career_Preparation_Optimization_Certificate.pdf",
+                metadata: "HACKTIV8 INDONESIA | CSR-ID: 04479/H8/CSR/MBA2/V/2026",
+                html: `
+                    <div class="bg-white border-2 border-neutral-200 p-8 rounded-xl shadow-sm font-sans space-y-6">
+                        <div class="flex justify-between items-center pb-4 border-b border-neutral-200">
+                            <div>
+                                <h3 class="font-bold text-neutral-800 text-lg tracking-wider">MAJU BARENG AI</h3>
+                                <p class="text-[10px] text-neutral-500">Part of the AI Opportunity Fund Asia-Pacific</p>
+                            </div>
+                            <div class="text-right text-[9px] text-neutral-400 font-mono">
+                                <p>Supported by Google.org</p>
+                                <p>In collaboration with AVPN</p>
+                            </div>
+                        </div>
+                        <div class="text-center space-y-2">
+                            <h4 class="font-quicksand font-bold text-2xl text-brandHeading tracking-widest">CERTIFICATE OF ACCOMPLISHMENT</h4>
+                            <p class="text-xs font-mono text-neutral-500">Awarded To</p>
+                            <h5 class="text-xl font-bold text-brandHeading font-quicksand border-b border-neutral-200 pb-2 w-fit mx-auto">Rifat Muhammad Hikam</h5>
+                        </div>
+                        <div class="text-center space-y-4 py-2">
+                            <p class="text-xs text-neutral-600 leading-relaxed max-w-md mx-auto">
+                                Has successfully completed the Maju Bareng AI program, with the course titled: <br>
+                                <strong class="text-brandHeading block mt-2 text-sm uppercase">"AI for Work & Career Readiness with Google AI Products"</strong>
+                                and successfully developed a final project as part of the program requirements.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 border-t border-b border-neutral-100 py-4 text-xs font-mono">
+                            <div>
+                                <p class="text-neutral-400">TRAINING PERIOD:</p>
+                                <p class="font-bold text-neutral-700">4 Mei - 12 Mei 2026</p>
+                            </div>
+                            <div>
+                                <p class="text-neutral-400">TOTAL LEARNING HOURS:</p>
+                                <p class="font-bold text-neutral-700">10 Hours</p>
+                            </div>
+                        </div>
+                        <div class="pt-4 flex justify-between items-end text-xs">
+                            <div class="text-left font-mono text-[10px] text-neutral-400">
+                                <p>Issued Date: 15 May 2026</p>
+                                <p>ID: 04479/H8/CSR/MBA2/V/2026</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-neutral-500">Hosted by Hacktiv8 Indonesia</p>
+                                <p class="font-bold text-brandHeading mt-4">Riza Fahmi</p>
+                                <p class="text-[9px] text-neutral-400 font-mono">Co-Founder & Chief Evangelist</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            digital_marketing: {
+                title: "Introduction to Digital Marketing Certificate",
+                fileName: "Introduction_To_Digital_Marketing_Certificate.pdf",
+                metadata: "REVOU MINI COURSE | ID: DMMC-27042026-01-1-00250",
+                html: `
+                    <div class="bg-white border-2 border-neutral-200 p-8 rounded-xl shadow-sm font-sans space-y-6">
+                        <div class="flex justify-between items-center pb-4 border-b border-neutral-200">
+                            <h3 class="font-bold text-neutral-800 text-2xl tracking-widest font-quicksand">RevoU</h3>
+                            <span class="text-xs font-mono text-neutral-400">MINI COURSE COMPLETION</span>
+                        </div>
+                        <div class="text-center space-y-2">
+                            <h4 class="font-quicksand font-bold text-xl text-neutral-500 uppercase tracking-widest text-xs">This is to certify that</h4>
+                            <h5 class="text-2xl font-bold text-brandHeading font-quicksand border-b border-neutral-200 pb-2 w-fit mx-auto">Rifat Muhammad Hikam</h5>
+                        </div>
+                        <div class="text-center space-y-4 py-2">
+                            <p class="text-xs text-neutral-600 leading-relaxed max-w-md mx-auto">
+                                Has been awarded a certificate of completion for the <br>
+                                <strong class="text-brandHeading block mt-2 text-sm uppercase">"Intro to Digital Marketing"</strong>
+                                a 1-week certified online course offered by RevoU.
+                            </p>
+                        </div>
+                        <div class="pt-6 flex justify-between items-end text-xs">
+                            <div class="text-left font-mono text-[10px] text-neutral-400">
+                                <p>Issued: 01 May 2026</p>
+                                <p>No: DMMC-27042026-01-1-00250</p>
+                                <p>PT Revolusi Cita Edukasi</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-neutral-500">CEO & Co-founder</p>
+                                <p class="font-bold text-brandHeading mt-4">Matteo Sutto</p>
+                                <p class="text-[9px] text-neutral-400 font-mono">RevoU Verified Authority</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // Toast Notification Trigger
+        function triggerToast(title, description, icon = 'info') {
+            const toast = document.getElementById('toastMessage');
+            const tTitle = document.getElementById('toastTitle');
+            const tDesc = document.getElementById('toastDesc');
+            const tIcon = document.getElementById('toastIcon');
+
+            tTitle.innerText = title;
+            tDesc.innerText = description;
+            tIcon.setAttribute('data-lucide', icon);
+            lucide.createIcons();
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
