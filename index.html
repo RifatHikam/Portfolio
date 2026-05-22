@@ -505,7 +505,7 @@
                                     <g class="cursor-pointer group/node" transform="translate(210, 100)">
                                         <rect x="0" y="0" width="80" height="100" rx="10" fill="#18181b" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" class="transition-all duration-300 group-hover/node:stroke-cyan-400 group-hover/node:fill-neutral-900"/>
                                         <circle cx="40" cy="35" r="16" fill="rgba(250, 204, 21, 0.1)" stroke="#eab308" stroke-width="1.5" class="transition-all group-hover/node:scale-105"/>
-                                        <path d="M 33,35 L 37,39 L 47,29" stroke="#eab308" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M 33,35 L 37,39 L 47,29" stroke="#eab308" stroke-width="1.5" stroke-linejoin="round"/>
                                         <text x="40" y="70" fill="white" font-size="7.5" font-family="monospace" text-anchor="middle">CAD & SIZING</text>
                                         <text x="40" y="82" fill="rgba(250, 204, 21, 0.6)" font-size="6.5" font-family="monospace" text-anchor="middle">PARAMETRIC</text>
                                     </g>
@@ -1086,7 +1086,7 @@
             });
         });
 
-        // Viewport Switcher Logic (Hero Section Right column switcher)
+        // Viewport Switcher Logic
         let activeVisualMode = 'profile';
 
         function switchVisualMode(mode) {
@@ -1138,9 +1138,9 @@
                         <i data-lucide="image" class="w-6 h-6 text-neutral-400"></i>
                     </div>
                     <span class="font-quicksand font-bold text-xs tracking-widest text-white uppercase">[ FOTO PROFIL ]</span>
-                    <span class="text-[10px] text-neutral-400 mt-2 font-mono">File Target: "foto-pro.jpg"</span>
+                    <span class="text-[10px] text-neutral-400 mt-2 font-mono">File Target: "foto pro.jpg"</span>
                     <p class="text-[10px] text-neutral-500 mt-3 max-w-xs leading-relaxed">
-                        Jika foto Anda tidak muncul di browser lokal Anda, pastikan file gambar bernama <strong class="text-neutral-300">foto-pro.jpg</strong> sudah diletakkan pada folder yang sama dengan file HTML ini.
+                        Sistem mencoba memuat file foto berformat spasi. Jika foto Anda tidak muncul di browser lokal, letakkan file foto bernama <strong class="text-neutral-300">foto pro.jpg</strong> pada direktori kerja yang sama dengan file HTML ini.
                     </p>
                 </div>
             `;
@@ -1413,6 +1413,50 @@ Soft Skills: Highly Detailed Operations, Structural Compliance, Analytical Probl
             setTimeout(() => {
                 toast.classList.add('translate-y-24', 'opacity-0');
             }, 4500);
+        }
+
+        // View Credential Modal controller
+        function viewCredential(event, id) {
+            event.preventDefault();
+            const modal = document.getElementById('credentialModal');
+            const container = document.getElementById('credentialContainer');
+            const metadata = document.getElementById('credentialModalMetadata');
+
+            if (credentialsData && credentialsData[id]) {
+                container.innerHTML = credentialsData[id].html;
+                metadata.innerText = credentialsData[id].metadata;
+
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modal.classList.add('opacity-100');
+            } else {
+                triggerToast("Error", "Dokumen sertifikat tidak ditemukan.", "alert-triangle");
+            }
+        }
+
+        // Close Credential Modal controller
+        function closeCredentialModal() {
+            const modal = document.getElementById('credentialModal');
+            const container = document.getElementById('credentialContainer');
+
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 300);
+        }
+
+        // Expose functions globally to prevent ReferenceErrors in bundled/isolated iframe environments
+        window.openCvModal = openCvModal;
+        window.closeCvModal = closeCvModal;
+        window.viewCredential = viewCredential;
+        window.closeCredentialModal = closeCredentialModal;
+        window.printCvDocument = printCvDocument;
+        window.generateTextCvDownload = generateTextCvDownload;
+        window.handleImgError = handleImgError;
+        window.triggerToast = triggerToast;
+        if (typeof switchVisualMode === 'function') {
+            window.switchVisualMode = switchVisualMode;
         }
     </script>
 </body>
